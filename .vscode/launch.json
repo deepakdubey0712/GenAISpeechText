@@ -1,0 +1,36 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Launch API",
+      "type": "coreclr",
+      "request": "launch",
+      "program": "${workspaceFolder}/SpeechToTextApi/bin/Debug/net9.0/SpeechToTextApi.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/SpeechToTextApi",
+      "console": "internalConsole",
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    },
+    {
+      "name": "Launch UI",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/speech-text-ui/node_modules/@angular/cli/bin/ng",
+      "args": ["serve"],
+      "cwd": "${workspaceFolder}/speech-text-ui",
+      "console": "integratedTerminal",
+      "env": {
+        "NODE_ENV": "development"
+      }
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Launch API + UI",
+      "configurations": ["Launch API", "Launch UI"],
+      "stopAll": true
+    }
+  ]
+}

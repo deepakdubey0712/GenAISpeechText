@@ -1,0 +1,32 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build-api",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["build", "${workspaceFolder}/SpeechToTextApi/SpeechToTextApi.csproj"],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "build-ui",
+      "command": "npm",
+      "type": "shell",
+      "args": ["run", "build"],
+      "options": {
+        "cwd": "${workspaceFolder}/speech-text-ui"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "install-ui-deps",
+      "command": "npm",
+      "type": "shell",
+      "args": ["install"],
+      "options": {
+        "cwd": "${workspaceFolder}/speech-text-ui"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
